@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+/* ---------- Dark (default): Tactical Editorial ---------- */
+:root,
+[data-theme="dark"] {
+  --canvas: #0b0f19; /* Deep Obsidian */
+  --surface: #1e293b; /* Panels / cards */
+  --surface-2: #162032;
+  --line: #334155;
+  --ink: #e2e8f0;
+  --ink-muted: #94a3b8;
+
+  --crimson: #ef4444; /* Crisis Crimson */
+  --crimson-soft: rgb(239 68 68 / 0.15);
+  --amber: #f59e0b; /* Intelligence Amber */
+  --amber-soft: rgb(245 158 11 / 0.15);
+  --steel: #38bdf8; /* Steel Blue (diplomatic) */
+  --steel-soft: rgb(56 189 248 / 0.15);
+
+  color-scheme: dark;
+}
+
+/* ---------- Warm light reader mode ---------- */
+[data-theme="light"] {
+  --canvas: #faf9f6;
+  --surface: #ffffff;
+  --surface-2: #f1efe9;
+  --line: #ddd9cf;
+  --ink: #1a1a1a;
+  --ink-muted: #5c5a55;
+
+  --crimson: #c62828;
+  --crimson-soft: rgb(198 40 40 / 0.1);
+  --amber: #b45309;
+  --amber-soft: rgb(180 83 9 / 0.1);
+  --steel: #0369a1;
+  --steel-soft: rgb(3 105 161 / 0.1);
+
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif), Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--steel);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+  }
+  .tabular {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker,
+  .animate-pulse-ring {
+    animation: none;
+  }
+}

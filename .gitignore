@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets - never commit
+.env
+.env.*
+!.env.example
+
+npm-debug.log*
+.DS_Store
+public/maplibre-gl-worker.mjs
